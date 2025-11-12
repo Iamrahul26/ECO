@@ -1,0 +1,33 @@
+  *{
+    list-style: none;
+ }
+ #main-footer{
+   background-color: #2e5339; 
+    height: 250px;
+    width:auto ;
+    border-radius: 0.5rem;
+    
+ }
+
+#footer-container{
+      color: white;
+      display: flex;
+}
+
+.media-element img{
+    height:40px;
+    width:40px;
+    padding:10px;
+}
+.media-element img:hover{
+           transform: translateY(-6px);
+
+}
+.media-item{
+    display: flex;
+    align-items: center;
+    padding-right: 50px;
+} 
+
+
+

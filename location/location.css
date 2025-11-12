@@ -1,0 +1,73 @@
+body{
+     background: linear-gradient(to right, rgb(180, 231, 180), rgb(210, 210, 168));
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+
+}
+#location-container{
+    width: 300px;
+     background-color: white;
+    padding: 20px 40px 20px 40px;
+    margin: 10px;
+    /* border-radius: 0.5rem; */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+
+}
+#location-container img{
+    height: 50px;
+    width: 50px;
+    background-color:white;
+    /* align-items: center; */
+    cursor: pointer;
+     border-radius: 12px;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.location-button{
+    width: 100%;
+    padding: 10px;
+    background: #4CAF50;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: normal; 
+    transition: background 0.3s ease;
+
+}
+.location-button:hover{
+    background: #388E3C;
+}
+#location-container p{
+    color: rgb(85, 84, 84);
+}
+
+#location-container h1{
+    font-weight: bold;
+}
+#location-searchbar{
+   background-color:white;
+    justify-content: center;
+    min-width:200px;
+}
+
+
+ #location-searchbar input{
+      width: 90%;
+    max-width: 400px;
+    padding: 10px 16px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s ease;
+}
+#location-searchbar input:focus{
+     border-color:white;
+    box-shadow: 0 0 8px #4CAF50;
+}

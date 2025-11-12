@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flat & PG Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the message box */
+        #message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans bg-gradient-to-r from-emerald-200 via-lime-200 to-green-200 text-gray-800 flex flex-col items-center justify-center">
+
+    <!-- Header -->
+    <header class="p-4 w-full bg-white/50 backdrop-blur-sm shadow-lg mb-8">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-center">
+            <a href="#" class="text-3xl font-extrabold text-green-700 tracking-wide">StaySphere</a>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container mx-auto p-8 max-w-2xl w-full">
+
+        <!-- Flat & PG Booking Section -->
+        <section id="stay-booking" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-2xl border-2 border-white/50">
+            <h2 class="text-4xl font-extrabold text-center mb-8 text-green-800">Find your perfect Flat or PG</h2>
+            <form id="stay-form" class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                <div>
+                    <label for="stay-location" class="block text-gray-700 font-bold mb-2">Location (City)</label>
+                    <input type="text" id="stay-location" name="location" placeholder="e.g., Bengaluru" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="stay-type" class="block text-gray-700 font-bold mb-2">Accommodation Type</label>
+                    <select id="stay-type" name="type" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                        <option value="flat">Flat</option>
+                        <option value="pg">PG (Paying Guest)</option>
+                        <option value="hostel">Hostel</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="stay-date" class="block text-gray-700 font-bold mb-2">Move-in Date</label>
+                    <input type="date" id="stay-date" name="date" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="stay-occupants" class="block text-gray-700 font-bold mb-2">Number of Occupants</label>
+                    <input type="number" id="stay-occupants" name="occupants" value="1" min="1" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                        Search Listings
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Custom Message Box -->
+    <div id="message-box" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-2xl font-bold mb-4 text-green-700">Booking Submitted!</h3>
+            <p id="message-text" class="text-gray-700 mb-6">Your booking request has been sent.</p>
+            <button id="close-message" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Form Submission and Message Box -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const forms = document.querySelectorAll('form');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            const closeButton = document.getElementById('close-message');
+
+            forms.forEach(form => {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault(); // Prevent the default form submission
+                    messageText.textContent = `Thank you for your accommodation request! We'll get back to you with the best options.`;
+                    messageBox.classList.remove('hidden');
+                });
+            });
+
+            closeButton.addEventListener('click', () => {
+                messageBox.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>

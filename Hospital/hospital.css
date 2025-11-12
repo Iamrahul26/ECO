@@ -1,0 +1,93 @@
+body{
+     background: linear-gradient(to right, rgb(180, 231, 180), rgb(210, 210, 168));
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+* {
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* for main hospital page */
+#hospital-main-page{
+    /* display: flex; */
+     display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 2px solid rgba(255,255,255,0.6);
+    margin: 10px;
+    border-radius: 0.5rem;
+    /* flex-wrap: wrap; */
+}
+
+
+
+#hospital-container{
+    height: 200px;
+    width: 720px;;
+    padding:10px;
+    background-color: #f9f9f9;
+    overflow-x: auto;
+    white-space: nowrap;
+     border-radius: 0.5rem;
+     margin:10px;
+    
+    
+}
+
+.hospital-element{
+    display: flex;
+
+}
+
+#hospital-img{
+   
+     flex: 0 0 auto;
+    width: 150px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#hospital-img:hover{
+     /* transform: translateY(-6px); */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(to right, rgb(180, 231, 180), rgb(210, 210, 168));
+    
+}
+
+#hospital-img img {
+  
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+     justify-content: space-around; 
+     border-radius:0.5rem;
+}
+
+.hospital-button{
+    width: 100%;
+    padding: 10px;
+    background: #4CAF50;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: normal; 
+    transition: background 0.3s ease;
+}
+.hospital-button:hover{
+    background: #388E3C;
+}
+#hospital-info h2{
+     font-size: 18px;
+    word-break: break-word;
+    padding-left:20px ;
+}

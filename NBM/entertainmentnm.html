@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the message box */
+        #message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans bg-gradient-to-r from-emerald-200 via-lime-200 to-green-200 text-gray-800 flex flex-col items-center justify-center">
+
+    <!-- Header -->
+    <header class="p-4 w-full bg-white/50 backdrop-blur-sm shadow-lg mb-8">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-center">
+            <a href="#" class="text-3xl font-extrabold text-green-700 tracking-wide">Entertainment</a>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container mx-auto p-8 max-w-2xl w-full">
+
+        <!-- Movie Booking Section -->
+        <section id="movie-booking" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-2xl border-2 border-white/50">
+            <h2 class="text-4xl font-extrabold text-center mb-8 text-green-800">Book a Movie Ticket</h2>
+            <form id="movie-form" class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                <div>
+                    <label for="movie-title" class="block text-gray-700 font-bold mb-2">Movie Title</label>
+                    <input type="text" id="movie-title" name="movie" placeholder="e.g., PB Part-1" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="movie-city" class="block text-gray-700 font-bold mb-2">City</label>
+                    <input type="text" id="movie-city" name="city" placeholder="e.g.,Rajkot" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="movie-date" class="block text-gray-700 font-bold mb-2">Date</label>
+                    <input type="date" id="movie-date" name="date" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="movie-time" class="block text-gray-700 font-bold mb-2">Show Time</label>
+                    <input type="time" id="movie-time" name="time" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="movie-tickets" class="block text-gray-700 font-bold mb-2">Number of Tickets</label>
+                    <input type="number" id="movie-tickets" name="tickets" value="1" min="1" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                        Find Showtimes
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Custom Message Box -->
+    <div id="message-box" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-2xl font-bold mb-4 text-green-700">Booking Submitted!</h3>
+            <p id="message-text" class="text-gray-700 mb-6">Your booking request has been sent.</p>
+            <button id="close-message" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Form Submission and Message Box -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const forms = document.querySelectorAll('form');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            const closeButton = document.getElementById('close-message');
+
+            forms.forEach(form => {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault(); // Prevent the default form submission
+                    messageText.textContent = `Thank you for your movie ticket booking! We'll get back to you soon.`;
+                    messageBox.classList.remove('hidden');
+                });
+            });
+
+            closeButton.addEventListener('click', () => {
+                messageBox.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>
+

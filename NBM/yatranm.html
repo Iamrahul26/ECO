@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the message box */
+        #message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans bg-gradient-to-r from-emerald-200 via-lime-200 to-green-200 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="p-4 bg-white/50 backdrop-blur-sm shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <a href="#" class="text-3xl font-extrabold text-green-700 tracking-wide">Yatra</a>
+            <nav class="mt-4 md:mt-0 space-x-4">
+                <a href="#bus-booking" class="text-green-700 hover:text-green-900 font-semibold transition-colors">Bus</a>
+                <a href="#cab-booking" class="text-green-700 hover:text-green-900 font-semibold transition-colors">Cab</a>
+                <a href="#bike-booking" class="text-green-700 hover:text-green-900 font-semibold transition-colors">Bike</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="container mx-auto p-8 space-y-12">
+
+        <!-- Bus Booking Section -->
+        <section id="bus-booking" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-2xl border-2 border-white/50">
+            <h2 class="text-4xl font-extrabold text-center mb-8 text-green-800">Book a Bus</h2>
+            <form id="bus-form" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="bus-from" class="block text-gray-700 font-bold mb-2">From</label>
+                    <input type="text" id="bus-from" name="from" placeholder="e.g., New Delhi" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bus-to" class="block text-gray-700 font-bold mb-2">To</label>
+                    <input type="text" id="bus-to" name="to" placeholder="e.g., Mumbai" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bus-date" class="block text-gray-700 font-bold mb-2">Date</label>
+                    <input type="date" id="bus-date" name="date" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bus-passengers" class="block text-gray-700 font-bold mb-2">Passengers</label>
+                    <input type="number" id="bus-passengers" name="passengers" value="1" min="1" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="lg:col-span-4">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                        Search Bus
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Cab Booking Section -->
+        <section id="cab-booking" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-2xl border-2 border-white/50">
+            <h2 class="text-4xl font-extrabold text-center mb-8 text-green-800">Book a Cab</h2>
+            <form id="cab-form" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="cab-pickup" class="block text-gray-700 font-bold mb-2">Pickup Location</label>
+                    <input type="text" id="cab-pickup" name="pickup" placeholder="e.g., Airport" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="cab-dropoff" class="block text-gray-700 font-bold mb-2">Drop-off Location</label>
+                    <input type="text" id="cab-dropoff" name="dropoff" placeholder="e.g., Downtown" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="cab-date" class="block text-gray-700 font-bold mb-2">Date</label>
+                    <input type="date" id="cab-date" name="date" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="cab-time" class="block text-gray-700 font-bold mb-2">Time</label>
+                    <input type="time" id="cab-time" name="time" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="lg:col-span-4">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                        Search Cab
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Bike Booking Section -->
+        <section id="bike-booking" class="bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-2xl border-2 border-white/50">
+            <h2 class="text-4xl font-extrabold text-center mb-8 text-green-800">Book a Bike</h2>
+            <form id="bike-form" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="bike-pickup" class="block text-gray-700 font-bold mb-2">Pickup Location</label>
+                    <input type="text" id="bike-pickup" name="pickup" placeholder="e.g., City Center" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bike-return" class="block text-gray-700 font-bold mb-2">Return Location</label>
+                    <input type="text" id="bike-return" name="return" placeholder="e.g., Train Station" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bike-date" class="block text-gray-700 font-bold mb-2">Date</label>
+                    <input type="date" id="bike-date" name="date" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div>
+                    <label for="bike-hours" class="block text-gray-700 font-bold mb-2">Hours</label>
+                    <input type="number" id="bike-hours" name="hours" value="1" min="1" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 transition-shadow">
+                </div>
+                <div class="lg:col-span-4">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                        Search Bike
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Custom Message Box -->
+    <div id="message-box" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-2xl font-bold mb-4 text-green-700">Booking Submitted!</h3>
+            <p id="message-text" class="text-gray-700 mb-6">Your booking request has been sent.</p>
+            <button id="close-message" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Form Submission and Message Box -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const forms = document.querySelectorAll('form');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            const closeButton = document.getElementById('close-message');
+
+            forms.forEach(form => {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault(); // Prevent the default form submission
+                    messageText.textContent = `Thank you for your ${form.id.split('-')[0]} booking! We'll get back to you soon.`;
+                    messageBox.classList.remove('hidden');
+                });
+            });
+
+            closeButton.addEventListener('click', () => {
+                messageBox.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>

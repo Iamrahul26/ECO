@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen p-4" style="background: linear-gradient(to right, rgb(180, 231, 180), rgb(210, 210, 168));">
+        <!-- Main container flex layout -->
+        <div class="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto py-8">
+
+            <!-- Sidebar -->
+            <div class="bg-white p-4 lg:w-1/5 rounded-2xl shadow-lg">
+                <div class="text-lg font-semibold mb-4">Categories</div>
+                <div class="flex flex-wrap lg:flex-col gap-4">
+                    <!-- Category items -->
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Pizza" alt="Pizza icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Pizza</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Burger" alt="Burger icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Burger</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Paneer" alt="Mattar Paneer icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Mattar paneer</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Dosa" alt="Masala Dosa icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Masala dosa</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Idli" alt="Idli icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Idli</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Samosa" alt="Samosa icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Paner</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Parota" alt="Parota icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Parota</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Manchurian" alt="Manchurian icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Manchurian</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-green-100 transition-colors cursor-pointer">
+                        <img src="https://placehold.co/50x50/F0FDF4/333?text=Noodles" alt="Noodles icon" class="w-10 h-10 object-cover rounded-full">
+                        <span class="font-medium text-sm">Noodles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products section -->
+            <div class="flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Product Card 1 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">20% OFF</div>
+                        <img src="../cuisines/Pizza/Margherita.png" alt="Margherita Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Margherita</h3>
+                        <p class="text-gray-600 mb-4">₹249</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">25% OFF</div>
+                        <img src="../cuisines/Pizza/Deluxe Veggie.png" alt="Deluxe Veggie Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Deluxe Veggie</h3>
+                        <p class="text-gray-600 mb-4">₹199</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">30% OFF</div>
+                        <img src="../cuisines/Pizza/Pepperoni.png" alt="Pepperoni Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Pepperoni</h3>
+                        <p class="text-gray-600 mb-4">₹349</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">35% OFF</div>
+                        <img src="../cuisines/Pizza/Peppy Paneer.png" alt="Peppy-Paneer Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Peppy-Paneer</h3>
+                        <p class="text-gray-600 mb-4">₹249</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">40% OFF</div>
+                        <img src="../cuisines/Pizza/Sicilian.png" alt="Sicilian Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Sicilian</h3>
+                        <p class="text-gray-600 mb-4">₹299</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">50% OFF</div>
+                        <img src="../cuisines/Pizza/Mexican.png" alt="Mexican Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Mexican</h3>
+                        <p class="text-gray-600 mb-4">₹269</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 7 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">45% OFF</div>
+                        <img src="https://placehold.co/200x200/F87171/FFF?text=Pizza%207" alt="Spicy Sensation Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Spicy Sensation</h3>
+                        <p class="text-gray-600 mb-4">₹289</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Product Card 8 -->
+                    <div class="bg-white p-4 rounded-3xl shadow-lg relative flex flex-col items-center text-center">
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">30% OFF</div>
+                        <img src="https://placehold.co/200x200/F87171/FFF?text=Pizza%208" alt="Classic Veggie Pizza" class="w-36 h-36 md:w-48 md:h-48 rounded-full mb-4">
+                        <h3 class="font-bold text-lg">Classic Veggie</h3>
+                        <p class="text-gray-600 mb-4">₹239</p>
+                        <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 rounded-full transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
